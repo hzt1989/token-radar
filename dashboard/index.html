@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">◉</div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Pre-token protocols, ranked by what their token would be worth.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="model" id="model">
+  <h2>How the radar scores</h2>
+  <p class="formula">implied value = TVL × category multiple × growth × age</p>
+  <p class="explain">The category multiple is read off this snapshot's own live-token
+  protocols: the median market-cap / TVL of each category with at least three
+  live comparables, winsorised and shrunk toward the market median; thinner
+  categories take the market median. No name is ever special-cased. Growth is
+  the protocol's 7-day TVL change, clamped to −50% … +150%. Age rises to 1.00
+  at 540 days, then decays to 0.75: a protocol that has run four years without
+  a token is less likely to launch one than one that has run one.</p>
+  <div class="mults" id="mults"></div>
+</section>
+
+<nav class="views">
+  <button class="view-btn active" data-view="board" type="button">Board</button>
+  <button class="view-btn" data-view="live" type="button">Live tokens</button>
+</nav>
+
+<section class="controls" id="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="scope" aria-label="Scope">
+    <option value="all">All ranked</option>
+    <option value="watchlist">Watchlist only</option>
+    <option value="early">Early finds only</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: rank</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age</option>
+  </select>
+</section>
+
+<main>
+  <p class="count" id="count"></p>
+  <table class="board" id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+      <th class="num">Implied value</th><th>Farm plan</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="detail-close" type="button">Close ✕</button>
+    <h2 id="d-name"></h2>
+    <p class="d-sub" id="d-sub"></p>
+    <div class="breakdown" id="d-break"></div>
+    <h3>Farm plan — six steps</h3>
+    <ol class="steps" id="d-steps"></ol>
+  </section>
+
+  <table class="board live" id="live" hidden>
+    <thead><tr>
+      <th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th><th>Multiple</th>
+    </tr></thead>
+    <tbody id="live-rows"></tbody>
+  </table>
+</main>
+
+<footer>
+  <p>Data: DefiLlama public protocols list, snapshot <span id="asof"></span>. 758 protocols
+  scanned; the board ranks the 40 on the watchlist plus the 186 largest pre-token
+  protocols below it. Implied value is this radar's own claim from the snapshot's
+  figures — not a prediction that a token will be issued, or when. A protocol on
+  this board may never issue a token; farm at your own risk, and never pay to claim.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
